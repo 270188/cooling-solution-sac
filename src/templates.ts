@@ -116,7 +116,7 @@ const about = () => `
 <section class="section section--tint" id="nosotros">
   <div class="container about">
     <div class="about__media reveal">
-      <img src="${GALLERY[0].image}" alt="Ambiente climatizado por Cooling Solution SAC" loading="lazy" decoding="async" />
+      <img src="${GALLERY[0].image}" alt="Técnico de Cooling Solution SAC instalando un equipo en altura" loading="lazy" decoding="async" />
       <div class="about__badge"><strong>+9</strong><span>especialidades<br/>en un solo lugar</span></div>
     </div>
     <div class="about__text reveal">

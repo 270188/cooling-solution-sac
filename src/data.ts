@@ -36,6 +36,9 @@ export interface Service {
   image: string;
 }
 
+/** Foto propia de la empresa (public/images/obras). */
+const obra = (name: string) => `/images/obras/${name}.jpg`;
+
 const u = (id: string, w = 900) =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=70`;
 
@@ -51,7 +54,7 @@ export const SERVICES: Service[] = [
       'Vacío del sistema y prueba de funcionamiento',
       'Acabado limpio y orientación de uso',
     ],
-    image: u('photo-1759772238012-9d5ad59ae637'),
+    image: obra('fijacion-soporte'),
   },
   {
     id: 'mantenimiento-aire',
@@ -64,7 +67,7 @@ export const SERVICES: Service[] = [
       'Revisión eléctrica de capacitores y contactores',
       'Diagnóstico de fallas y reparación',
     ],
-    image: u('photo-1762341123870-d706f257a12e'),
+    image: obra('filtro-mantenimiento'),
   },
   {
     id: 'refrigeracion',
@@ -77,7 +80,7 @@ export const SERVICES: Service[] = [
       'Cambio de compresores y recarga de gas',
       'Atención a negocios y restaurantes',
     ],
-    image: u('photo-1584568694244-14fbdf83bd30'),
+    image: obra('condensadora-samsung'),
   },
   {
     id: 'melamine',
@@ -103,7 +106,7 @@ export const SERVICES: Service[] = [
       'Placas resistentes a humedad y fuego',
       'Empastado, lijado y pintura',
     ],
-    image: u('photo-1503387762-592deb58ef4e'),
+    image: obra('falso-techo'),
   },
   {
     id: 'electricidad',
@@ -116,7 +119,7 @@ export const SERVICES: Service[] = [
       'Pozos a tierra y circuitos para aire acondicionado',
       'Detección y solución de cortocircuitos',
     ],
-    image: u('photo-1558449028-b53a39d100fc'),
+    image: obra('conexion-electrica'),
   },
   {
     id: 'gasfiteria',
@@ -155,7 +158,7 @@ export const SERVICES: Service[] = [
       'Coordinación de varios oficios en una sola visita',
       'Informe del trabajo realizado',
     ],
-    image: u('photo-1581578731548-c64695cc6952'),
+    image: obra('serpentin'),
   },
 ];
 
@@ -172,7 +175,7 @@ export const SLIDES: Slide[] = [
     eyebrow: 'Climatización',
     title: 'Aire fresco, instalado con precisión.',
     text: 'Instalación y mantenimiento de aire acondicionado para el calor de Piura.',
-    image: u('photo-1761330440311-16e160cad236', 1800),
+    image: obra('instalacion-split'),
     cta: { label: 'Ver servicios', href: '#servicios' },
   },
   {
@@ -186,7 +189,7 @@ export const SLIDES: Slide[] = [
     eyebrow: 'Drywall y electricidad',
     title: 'Remodela sin complicaciones.',
     text: 'Tabiques, falsos techos e instalaciones eléctricas seguras en una sola coordinación.',
-    image: u('photo-1600566753190-17f0baa2a6c3', 1800),
+    image: obra('falso-techo'),
     cta: { label: 'Hablemos de tu proyecto', href: '#contacto' },
   },
   {
@@ -200,21 +203,21 @@ export const SLIDES: Slide[] = [
     eyebrow: 'Refrigeración y gasfitería',
     title: 'Soluciones que no se detienen.',
     text: 'Atención a hogares, comercios y empresas con mantenimiento preventivo y correctivo.',
-    image: u('photo-1584568694244-14fbdf83bd30', 1800),
+    image: obra('condensadora-samsung'),
     cta: { label: 'Escríbenos', href: '#contacto' },
   },
 ];
 
 export const GALLERY: { image: string; caption: string }[] = [
-  { image: u('photo-1761330440311-16e160cad236', 800), caption: 'Sala climatizada' },
-  { image: u('photo-1726614846573-c1ac2e6161d1', 800), caption: 'Equipo split instalado' },
-  { image: u('photo-1759772238012-9d5ad59ae637', 800), caption: 'Instalación de aire acondicionado' },
-  { image: u('photo-1762341123870-d706f257a12e', 800), caption: 'Equipo funcionando a 22 °C' },
-  { image: u('photo-1776860150250-757406c52438', 800), caption: 'Climatización comercial' },
-  { image: u('photo-1556911220-bff31c812dba', 800), caption: 'Cocina en melamine' },
-  { image: u('photo-1600566753190-17f0baa2a6c3', 800), caption: 'Falso techo en drywall' },
-  { image: u('photo-1600607687939-ce8a6c25118c', 800), caption: 'Piso de porcelanato' },
-  { image: u('photo-1620626011761-996317b8d101', 800), caption: 'Baño — gasfitería' },
+  { image: obra('tecnico-arnes'), caption: 'Instalación en altura con arnés' },
+  { image: obra('instalacion-split'), caption: 'Montaje de equipo split' },
+  { image: obra('nivelacion-soporte'), caption: 'Nivelación del soporte' },
+  { image: obra('proyecto-comercial'), caption: 'Red de ductos en local comercial' },
+  { image: obra('cortinas-aire'), caption: 'Cortinas de aire en tienda' },
+  { image: obra('ductos-flexibles'), caption: 'Ductos flexibles aislados' },
+  { image: obra('equipo-azotea'), caption: 'Mantenimiento en azotea' },
+  { image: obra('equipo-ventana'), caption: 'Equipo de ventana' },
+  { image: obra('plenum-ductos'), caption: 'Ductos sobre estructura de drywall' },
 ];
 
 export const STEPS = [
