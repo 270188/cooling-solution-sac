@@ -122,7 +122,7 @@ const about = () => `
     <div class="about__text reveal">
       <p class="eyebrow eyebrow--dark">Nosotros</p>
       <h2>Trabajo prolijo, plazos claros y garantía en cada servicio.</h2>
-      <p class="lead">En <strong>${esc(COMPANY.name)}</strong> resolvemos las necesidades técnicas de hogares, negocios y empresas de Piura. Coordinamos varios oficios en un mismo proyecto para que tú solo te ocupes del resultado.</p>
+      <p class="lead">En <strong>${esc(COMPANY.name)}</strong> resolvemos las necesidades técnicas de hogares, negocios y empresas de Lima. Coordinamos varios oficios en un mismo proyecto para que tú solo te ocupes del resultado.</p>
       <ul class="checks">
         ${['Técnicos especializados por oficio', 'Presupuesto detallado antes de empezar', 'Materiales de calidad y garantía escrita', 'Atención a hogares, comercios y empresas'].map((t) => `<li>${icon('check', 18)} ${t}</li>`).join('')}
       </ul>
@@ -228,7 +228,7 @@ const footer = () => `
   <div class="container footer__inner">
     <div>
       <a href="#inicio" class="brand brand--light"><span class="brand__mark">${icon('snow', 22)}</span><span class="brand__text">Cooling<span>Solution</span> <small>SAC</small></span></a>
-      <p>Servicios integrales para hogares y empresas en Piura.</p>
+      <p>Servicios integrales para hogares y empresas en Lima.</p>
       ${socials('social--footer')}
     </div>
     <div>

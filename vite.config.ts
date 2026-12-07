@@ -13,7 +13,7 @@ function structuredData() {
     image: `${SITE_URL}/og-image.png`,
     logo: `${SITE_URL}/apple-touch-icon.png`,
     description:
-      'Instalación y mantenimiento de aire acondicionado, refrigeración, muebles de melamine, drywall, electricidad, gasfitería, cerámicos y porcelanatos en Piura.',
+      'Instalación y mantenimiento de aire acondicionado, refrigeración, muebles de melamine, drywall, electricidad, gasfitería, cerámicos y porcelanatos en Lima.',
     telephone: `+${COMPANY.phoneIntl}`,
     priceRange: 'S/ S/ S/',
     address: {
@@ -23,7 +23,7 @@ function structuredData() {
       addressRegion: 'Lima',
       addressCountry: 'PE',
     },
-    areaServed: ['Catacaos', 'Piura', 'Castilla', 'Veintiséis de Octubre'].map((name) => ({ '@type': 'City', name })),
+    areaServed: ['Lima', 'Miraflores', 'San Isidro', 'Surquillo', 'San Borja', 'Santiago de Surco', 'Barranco', 'Lince', 'Jesús María', 'Magdalena del Mar', 'San Miguel', 'La Molina'].map((name) => ({ '@type': 'City', name })),
     openingHoursSpecification: [
       {
         '@type': 'OpeningHoursSpecification',

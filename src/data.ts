@@ -174,7 +174,7 @@ export const SLIDES: Slide[] = [
   {
     eyebrow: 'Climatización',
     title: 'Aire fresco, instalado con precisión.',
-    text: 'Instalación y mantenimiento de aire acondicionado para el calor de Piura.',
+    text: 'Instalación y mantenimiento de aire acondicionado para el calor de Lima.',
     image: obra('instalacion-split'),
     cta: { label: 'Ver servicios', href: '#servicios' },
   },
@@ -230,7 +230,7 @@ export const STEPS = [
 export const FAQ = [
   {
     q: '¿En qué zonas atienden?',
-    a: 'Atendemos Catacaos, Piura, Castilla, Veintiséis de Octubre y alrededores. Escríbenos para confirmar tu zona.',
+    a: 'Atendemos toda Lima: Miraflores, San Isidro, Surquillo, San Borja, Surco, Barranco y distritos cercanos. Escríbenos para confirmar tu zona.',
   },
   {
     q: '¿Cada cuánto debo hacer mantenimiento a mi aire acondicionado?',
