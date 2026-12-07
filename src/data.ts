@@ -12,7 +12,7 @@ export const COMPANY = {
   short: 'Cooling Solution',
   phoneDisplay: '990 073 634',
   phoneIntl: '51990073634',
-  address: 'Calle Tarapacá 155, Edificio Galia',
+  address: 'Calle Tarapacá 155, Edificio Galia, Dpto. 104',
   city: 'Miraflores, Lima — Perú',
   hours: 'Lunes a sábado · 8:00 a. m. – 6:00 p. m.',
 } as const;
