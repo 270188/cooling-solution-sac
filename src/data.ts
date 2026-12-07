@@ -80,7 +80,7 @@ export const SERVICES: Service[] = [
       'Cambio de compresores y recarga de gas',
       'Atención a negocios y restaurantes',
     ],
-    image: obra('condensadora-samsung'),
+    image: obra('equipo-azotea'),
   },
   {
     id: 'melamine',
@@ -106,7 +106,7 @@ export const SERVICES: Service[] = [
       'Placas resistentes a humedad y fuego',
       'Empastado, lijado y pintura',
     ],
-    image: obra('falso-techo'),
+    image: obra('plenum-ductos'),
   },
   {
     id: 'electricidad',
@@ -210,14 +210,15 @@ export const SLIDES: Slide[] = [
 
 export const GALLERY: { image: string; caption: string }[] = [
   { image: obra('tecnico-arnes'), caption: 'Instalación en altura con arnés' },
-  { image: obra('instalacion-split'), caption: 'Montaje de equipo split' },
   { image: obra('nivelacion-soporte'), caption: 'Nivelación del soporte' },
   { image: obra('proyecto-comercial'), caption: 'Red de ductos en local comercial' },
   { image: obra('cortinas-aire'), caption: 'Cortinas de aire en tienda' },
-  { image: obra('ductos-flexibles'), caption: 'Ductos flexibles aislados' },
-  { image: obra('equipo-azotea'), caption: 'Mantenimiento en azotea' },
+  { image: obra('extractor'), caption: 'Instalación de rejilla y extractor' },
+  { image: obra('ductos-estructura'), caption: 'Red de ductos sobre estructura de falso techo' },
   { image: obra('equipo-ventana'), caption: 'Equipo de ventana' },
-  { image: obra('plenum-ductos'), caption: 'Ductos sobre estructura de drywall' },
+  { image: obra('ductos-drywall'), caption: 'Caja de distribución de aire' },
+  { image: obra('ducto-damper'), caption: 'Ducto con compuerta de regulación' },
+  { image: obra('ductos-flexibles'), caption: 'Ductos flexibles aislados' },
 ];
 
 export const STEPS = [
