@@ -22,7 +22,7 @@ export const NAV = [
   { href: '#contacto', label: 'Contacto' },
 ];
 
-const mapsQuery = encodeURIComponent(`${COMPANY.address}, Catacaos, Piura, Perú`);
+const mapsQuery = encodeURIComponent(`Calle Tarapacá 155, Miraflores, Lima, Perú`);
 
 // ── Plantillas ───────────────────────────────────────────────
 const header = () => `
@@ -183,7 +183,7 @@ const contact = () => `
       <p class="social__label">Síguenos</p>
       ${socials('social--contact')}
       <div class="map">
-        <iframe title="Ubicación de Cooling Solution SAC en Catacaos, Piura" src="https://www.google.com/maps?q=${mapsQuery}&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <iframe title="Ubicación de Cooling Solution SAC en Miraflores, Lima" src="https://www.google.com/maps?q=${mapsQuery}&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
       </div>
       <a class="btn btn--ghost map__link" href="https://www.google.com/maps/search/?api=1&query=${mapsQuery}" target="_blank" rel="noopener noreferrer">${icon('pin', 18)} Abrir en Google Maps</a>
     </div>
@@ -210,7 +210,7 @@ const contact = () => `
       </div>
       <div class="field">
         <label for="f-district">Distrito</label>
-        <input id="f-district" name="district" autocomplete="address-level2" maxlength="40" placeholder="Ej. Catacaos" />
+        <input id="f-district" name="district" autocomplete="address-level2" maxlength="40" placeholder="Ej. Miraflores" />
       </div>
       <div class="field">
         <label for="f-msg">Cuéntanos qué necesitas</label>

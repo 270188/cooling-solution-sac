@@ -19,8 +19,8 @@ function structuredData() {
     address: {
       '@type': 'PostalAddress',
       streetAddress: COMPANY.address,
-      addressLocality: 'Catacaos',
-      addressRegion: 'Piura',
+      addressLocality: 'Miraflores',
+      addressRegion: 'Lima',
       addressCountry: 'PE',
     },
     areaServed: ['Catacaos', 'Piura', 'Castilla', 'Veintiséis de Octubre'].map((name) => ({ '@type': 'City', name })),
