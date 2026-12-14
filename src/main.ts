@@ -14,6 +14,7 @@ const $$ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = doc
 // El HTML ya viene prerenderizado desde el build; solo se genera aquí si falta (modo desarrollo).
 const app = document.getElementById('app')!;
 if (!app.firstElementChild) app.innerHTML = renderPage();
+const heroEl = document.getElementById('inicio');
 
 // ── Imágenes: respaldo si una foto no carga ─────────────────
 $$<HTMLImageElement>('img').forEach((img) => {
@@ -41,7 +42,7 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(fa
 const toTop = $<HTMLButtonElement>('#to-top');
 const onScroll = () => {
   const y = window.scrollY;
-  nav.classList.toggle('is-scrolled', y > 40);
+  nav.classList.toggle('is-scrolled', y > 40 || !heroEl);
   toTop.classList.toggle('is-visible', y > 700);
 };
 window.addEventListener('scroll', onScroll, { passive: true });
@@ -63,7 +64,7 @@ const spy = new IntersectionObserver((entries) => {
 NAV.forEach((n) => { const el = document.querySelector(n.href); if (el) spy.observe(el); });
 
 // ── Carrusel ─────────────────────────────────────────────────
-new Carousel($('#inicio'), 6500);
+if (heroEl) new Carousel(heroEl, 6500);
 
 // ── Animación al hacer scroll ────────────────────────────────
 const revealer = new IntersectionObserver((entries) => {

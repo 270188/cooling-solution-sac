@@ -37,7 +37,7 @@ export interface Service {
 }
 
 /** Foto propia de la empresa (public/images/obras). */
-const obra = (name: string) => `/images/obras/${name}.jpg`;
+const obra = (name: string) => `/images/obras/${name}.webp`;
 
 const u = (id: string, w = 900) =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=70`;

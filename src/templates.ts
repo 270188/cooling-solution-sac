@@ -1,5 +1,6 @@
 import { COMPANY, SOCIAL, SERVICES, SLIDES, GALLERY, STEPS, FAQ, type Service } from './data';
 import { icon } from './icons';
+import { LANDINGS, WHY, landingBySlug, type Landing } from './landings';
 
 // ── Utilidades ───────────────────────────────────────────────
 export const esc = (s: string) =>
@@ -25,16 +26,17 @@ export const NAV = [
 const mapsQuery = encodeURIComponent(`Calle Tarapacá 155, Miraflores, Lima, Perú`);
 
 // ── Plantillas ───────────────────────────────────────────────
-const header = () => `
-<header class="nav" id="nav">
+const header = (base = '') => `
+<header class="nav${base ? ' is-scrolled' : ''}" id="nav">
   <div class="container nav__inner">
-    <a href="#inicio" class="brand" aria-label="${esc(COMPANY.name)} — inicio">
+    <a href="${base || ''}#inicio" class="brand" aria-label="${esc(COMPANY.name)} — inicio">
       <span class="brand__mark">${icon('snow', 22)}</span>
       <span class="brand__text">Cooling<span>Solution</span> <small>SAC</small></span>
     </a>
     <nav aria-label="Principal">
       <ul class="nav__links" id="nav-links">
-        ${NAV.map((n) => `<li><a href="${n.href}">${n.label}</a></li>`).join('')}
+        ${NAV.map((n) => `<li><a href="${base}${n.href}">${n.label}</a></li>`).join('')}
+        <li><a href="/mantenimiento-aire-acondicionado-empresas/" class="nav__biz">Empresas</a></li>
         <li class="nav__cta-mobile"><a class="btn btn--primary" href="${waLink('Hola Cooling Solution, quisiera una cotización.')}" target="_blank" rel="noopener noreferrer">${icon('whatsapp', 18)} Cotizar por WhatsApp</a></li>
         <li class="nav__cta-mobile">${socials('social--menu')}</li>
       </ul>
@@ -223,21 +225,21 @@ const contact = () => `
   </div>
 </section>`;
 
-const footer = () => `
+const footer = (base = '') => `
 <footer class="footer">
   <div class="container footer__inner">
     <div>
-      <a href="#inicio" class="brand brand--light"><span class="brand__mark">${icon('snow', 22)}</span><span class="brand__text">Cooling<span>Solution</span> <small>SAC</small></span></a>
+      <a href="${base}#inicio" class="brand brand--light"><span class="brand__mark">${icon('snow', 22)}</span><span class="brand__text">Cooling<span>Solution</span> <small>SAC</small></span></a>
       <p>Servicios integrales para hogares y empresas en Lima.</p>
       ${socials('social--footer')}
     </div>
     <div>
       <h4>Servicios</h4>
-      <ul>${SERVICES.slice(0, 5).map((s) => `<li><a href="#${s.id}">${esc(s.title)}</a></li>`).join('')}</ul>
+      <ul>${SERVICES.slice(0, 5).map((s) => `<li><a href="${base}#${s.id}">${esc(s.title)}</a></li>`).join('')}</ul>
     </div>
     <div>
-      <h4>&nbsp;</h4>
-      <ul>${SERVICES.slice(5).map((s) => `<li><a href="#${s.id}">${esc(s.title)}</a></li>`).join('')}</ul>
+      <h4>Empresas</h4>
+      <ul>${LANDINGS.map((l) => `<li><a href="/${l.slug}/">${esc(l.label)}</a></li>`).join('')}</ul>
     </div>
     <div>
       <h4>Contacto</h4>
@@ -263,6 +265,97 @@ const floating = () => `
 <dialog class="modal" id="service-modal" aria-labelledby="modal-title"></dialog>
 <dialog class="lightbox" id="lightbox" aria-label="Imagen ampliada"></dialog>`;
 
+const business = () => `
+<section class="section biz" id="empresas" aria-labelledby="biz-title">
+  <div class="container">
+    <header class="section__head reveal">
+      <p class="eyebrow eyebrow--dark">Soluciones para empresas</p>
+      <h2 id="biz-title">Climatización para negocios que no pueden detenerse.</h2>
+      <p class="lead">Mantenimiento programado, documentos de seguridad para centros comerciales, ficha técnica por equipo y factura electrónica.</p>
+    </header>
+    <div class="biz__grid">
+      ${LANDINGS.filter((l) => l.slug !== 'mantenimiento-aire-acondicionado-empresas').map((l) => `
+        <a class="biz__card reveal" href="/${l.slug}/">
+          <span class="biz__eyebrow">${esc(l.eyebrow)}</span>
+          <strong>${esc(l.label)}</strong>
+          <span class="biz__more">Ver solución ${icon('arrowR', 16)}</span>
+        </a>`).join('')}
+    </div>
+    <p class="biz__cta reveal"><a class="btn btn--primary" href="/mantenimiento-aire-acondicionado-empresas/">Ver servicio para empresas ${icon('arrowR', 16)}</a></p>
+  </div>
+</section>`;
+
 /** HTML completo de la página. Se usa en el build (prerender para SEO) y en el navegador. */
 export const renderPage = () =>
-  `${header()}<main id="main">${hero()}${strip()}${services()}${about()}${gallery()}${faq()}${contact()}</main>${footer()}${floating()}`;
+  `${header()}<main id="main">${hero()}${strip()}${services()}${business()}${about()}${gallery()}${faq()}${contact()}</main>${footer()}${floating()}`;
+
+// ── Páginas para empresas ────────────────────────────────────
+const landingMain = (l: Landing) => `
+<nav class="crumbs container" aria-label="Ruta"><ol>
+  <li><a href="/">Inicio</a></li>
+  ${l.slug !== 'mantenimiento-aire-acondicionado-empresas' ? '<li><a href="/mantenimiento-aire-acondicionado-empresas/">Empresas</a></li>' : ''}
+  <li aria-current="page">${esc(l.label)}</li>
+</ol></nav>
+<section class="lp-hero">
+  <div class="container lp-hero__grid">
+    <div class="lp-hero__text">
+      <p class="eyebrow eyebrow--dark">${esc(l.eyebrow)}</p>
+      <h1>${esc(l.h1)}</h1>
+      <p class="lead">${esc(l.intro)}</p>
+      <div class="lp-hero__cta">
+        <a class="btn btn--primary" href="${waLink(`Hola Cooling Solution, quisiera una propuesta: ${l.label}.`)}" target="_blank" rel="noopener noreferrer">${icon('whatsapp', 18)} Solicitar propuesta</a>
+        <a class="btn btn--outline" href="tel:+${COMPANY.phoneIntl}">${icon('phone', 16)} ${COMPANY.phoneDisplay}</a>
+      </div>
+    </div>
+    <figure class="lp-hero__media"><img src="${l.image}" alt="${esc(l.imageAlt)}" width="900" height="675" fetchpriority="high" decoding="async" /></figure>
+  </div>
+</section>
+<section class="section section--tint lp-pains">
+  <div class="container lp-two">
+    <header class="section__head section__head--left reveal">
+      <p class="eyebrow eyebrow--dark">¿Le pasa esto?</p>
+      <h2>Problemas que resolvemos</h2>
+    </header>
+    <ul class="checks reveal">${l.pains.map((p) => `<li>${icon('check', 18)} ${esc(p)}</li>`).join('')}</ul>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <header class="section__head reveal">
+      <p class="eyebrow eyebrow--dark">Qué incluye</p>
+      <h2>${esc(l.serviceType)}</h2>
+    </header>
+    <div class="lp-grid">${l.includes.map((x, i) => `<article class="lp-item reveal"><span class="lp-item__n">0${i + 1}</span><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p></article>`).join('')}</div>
+  </div>
+</section>
+<section class="section section--tint">
+  <div class="container">
+    <header class="section__head reveal">
+      <p class="eyebrow eyebrow--dark">Por qué Cooling Solution SAC</p>
+      <h2>Un proveedor serio para su empresa</h2>
+    </header>
+    <div class="lp-grid">${WHY.map((x) => `<article class="lp-item reveal"><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p></article>`).join('')}</div>
+  </div>
+</section>
+<section class="section" id="faq">
+  <div class="container faq">
+    <header class="section__head section__head--left reveal">
+      <p class="eyebrow eyebrow--dark">Preguntas frecuentes</p>
+      <h2>${esc(l.label)}: preguntas frecuentes</h2>
+      <a class="btn btn--primary" href="${waLink(`Hola, tengo una consulta sobre: ${l.label}.`)}" target="_blank" rel="noopener noreferrer">${icon('whatsapp', 18)} Hacer una consulta</a>
+    </header>
+    <div class="faq__list reveal">
+      ${l.faq.map((f, i) => `<details ${i === 0 ? 'open' : ''}><summary>${esc(f.q)}<span class="faq__plus" aria-hidden="true"></span></summary><p>${esc(f.a)}</p></details>`).join('')}
+    </div>
+  </div>
+</section>
+<section class="section section--tint">
+  <div class="container">
+    <header class="section__head reveal"><p class="eyebrow eyebrow--dark">También le puede interesar</p><h2>Otras soluciones para empresas</h2></header>
+    <div class="biz__grid biz__grid--3">${l.related.map(landingBySlug).map((r) => `<a class="biz__card reveal" href="/${r.slug}/"><span class="biz__eyebrow">${esc(r.eyebrow)}</span><strong>${esc(r.label)}</strong><span class="biz__more">Ver solución ${icon('arrowR', 16)}</span></a>`).join('')}</div>
+  </div>
+</section>`;
+
+/** HTML de una página para empresas (se genera en el build). */
+export const renderLanding = (l: Landing) =>
+  `${header('/')}<main id="main">${landingMain(l)}${contact()}</main>${footer('/')}${floating()}`;
