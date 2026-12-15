@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://cooling-solution-sac.vercel.app/sitemap.xml
+Sitemap: https://coolingsolutionsac.com/sitemap.xml
